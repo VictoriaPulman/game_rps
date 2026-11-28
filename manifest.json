@@ -1,0 +1,25 @@
+{
+  "name": "Ninja RPS: Battle for the Flag",
+  "short_name": "Ninja RPS",
+  "description": "Тактическая игра в стиле классических «Ниндзя» из ICQ: камень, ножницы, бумага и битва за флаг.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F8F4",
+  "theme_color": "#2E7D32",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

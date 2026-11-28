@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2E7D32">
+  <meta name="description" content="Ninja RPS: Battle for the Flag — тактическая игра в стиле классических «Ниндзя» из ICQ.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Ninja RPS</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-512.png">
+  <link rel="apple-touch-icon" href="./icon-512.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1><span class="brand__emoji" aria-hidden="true">⚔️</span> Ninja RPS</h1>
+        <p class="brand__sub">Battle for the Flag · тактическая дуэль кланов</p>
+      </div>
+    </header>
+
+    <section class="panel status-panel" aria-label="Состояние партии">
+      <div class="status-row">
+        <span id="phaseChip" class="chip">Расстановка</span>
+        <span id="turnChip" class="chip chip--blue">Ход Синих</span>
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="Переключить звук" title="Звук">🔊</button>
+      </div>
+      <p id="hintText" class="hint">Расставь своих 14 ниндзя или сразу начинай схватку.</p>
+    </section>
+
+    <section class="panel board-panel" aria-label="Игровое поле">
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Поле 7 на 6"></div>
+        <div id="clashOverlay" class="clash-overlay" hidden aria-hidden="true"></div>
+        <div id="duelOverlay" class="duel-overlay" hidden>
+          <div class="duel-card" role="dialog" aria-modal="true" aria-labelledby="duelTitle">
+            <div class="duel-card__icon" aria-hidden="true">⚔️</div>
+            <h2 id="duelTitle">Ничья! Переигровка!</h2>
+            <p id="duelInfo" class="duel-card__info">Выбери оружие для повторного боя.</p>
+            <div class="duel-choices">
+              <button class="duel-btn" type="button" data-gesture="rock"><span class="duel-btn__icon">✊</span><span>Камень</span></button>
+              <button class="duel-btn" type="button" data-gesture="scissors"><span class="duel-btn__icon">✌️</span><span>Ножницы</span></button>
+              <button class="duel-btn" type="button" data-gesture="paper"><span class="duel-btn__icon">✋</span><span>Бумага</span></button>
+            </div>
+            <p class="duel-card__foot">Повторим, пока не выявим победителя.</p>
+          </div>
+        </div>
+        <div id="resultOverlay" class="result-overlay" hidden>
+          <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+            <div class="result-card__rays" aria-hidden="true"></div>
+            <div id="resultIcon" class="result-card__icon" aria-hidden="true">🏆</div>
+            <h2 id="resultTitle">YOU WIN!</h2>
+            <p id="resultText">Флаг захвачен! Твой клан победил! 🎉</p>
+            <button id="replayBtn" class="btn btn--arcade" type="button">Ещё раз</button>
+          </div>
+        </div>
+      </div>
+      <p id="message" class="message" aria-live="polite">Синий клан готовится к бою…</p>
+    </section>
+
+    <section class="panel controls-panel" aria-label="Управление">
+      <div class="controls">
+        <button id="shuffleBtn" class="btn btn--secondary" type="button">🎲 Перемешать</button>
+        <button id="fightBtn" class="btn btn--primary" type="button">⚔️ В бой!</button>
+        <button id="newGameBtn" class="btn btn--primary" type="button" hidden>🔄 Новая партия</button>
+      </div>
+      <p id="controlsHint" class="controls-hint">Нажми на двух своих ниндзя, чтобы поменять их местами</p>
+    </section>
+
+    <section class="panel stats-panel" aria-label="Статистика">
+      <div class="stats-head">
+        <h2>📊 Статистика клана</h2>
+        <button id="resetStatsBtn" class="btn btn--tiny" type="button">Сбросить</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><span id="statWins" class="stat__value">0</span><span class="stat__label">Победы</span></div>
+        <div class="stat"><span id="statGames" class="stat__value">0</span><span class="stat__label">Партии</span></div>
+        <div class="stat"><span id="statRate" class="stat__value">0%</span><span class="stat__label">Винрейт</span></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Автор: <a href="https://github.com/VictoriaPulman" target="_blank" rel="noopener noreferrer">Victoria Pulman</a> · Путь ниндзя: от скромного юлуз до громкого ювин! ⚔️
+    </footer>
+  </div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
