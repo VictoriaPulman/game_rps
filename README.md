@@ -1,10 +1,13 @@
-![Ninja RPS](./icon-512.png)  
+<p align="center">
+  <img src="./icon-512.png" alt="Ninja RPS" width="140" />
+</p>
+  
 
 # ⚔️ Ninja RPS: Battle for the Flag  
 
 **Тактическая дуэль двух кланов ниндзя на основе «Камень, ножницы, бумага» по мотивам классической мини-игры.**  
 
-[🌐 Играть онлайн](https://github.io) | ✨ PWA Ready | ⚡ Pure JS  
+[![Играть онлайн](https://img.shields.io/badge/Играть_онлайн-2563EB?style=for-the-badge)](https://victoriapulman.github.io/game_rps/) ![PWA Ready](https://img.shields.io/badge/PWA-Устанавливается_как_приложение-2E7D32?style=for-the-badge) ![Pure JS](https://img.shields.io/badge/HTML_CSS_JS-Без_зависимостей-DC2626?style=for-the-badge)
 
 ---
 
