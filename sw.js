@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ninja-rps-v5';
+const CACHE_NAME = 'ninja-rps-v7';
 const ASSETS = [
   './',
   './index.html',

@@ -15,7 +15,13 @@
 
 * { box-sizing: border-box; }
 
-html, body { margin: 0; padding: 0; }
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
 
 body {
   min-height: 100vh;
@@ -31,7 +37,7 @@ body {
   width: 100%;
   max-width: 640px;
   margin: 0 auto;
-  padding: 16px 12px calc(28px + env(safe-area-inset-bottom));
+  padding: max(12px, env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -517,10 +523,11 @@ body {
 }
 
 .btn--tiny {
-  flex: none;
+  flex: 0 0 auto;
+  width: auto !important;
   min-height: 30px;
-  padding: 5px 10px;
-  font-size: 11px;
+  padding: 6px 14px;
+  font-size: 13px;
   color: #67806D;
   background: #F5F9F6;
   border-color: var(--border);
@@ -530,9 +537,22 @@ body {
 .controls-hint { margin: 9px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
 /* Stats */
-.stats-panel { padding: 13px 14px; }
-.stats-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.stats-head h2 { margin: 0; font-size: 14px; color: #2E6B36; }
+.stats-panel { padding: 13px 14px; overflow: hidden; box-sizing: border-box; }
+.stats-head,
+.stats-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.stats-head h2,
+.stats-header h2 { margin: 0; font-size: 15px; color: #2E6B36; white-space: nowrap; flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.stats-head button,
+.stats-header button,
+#resetStatsBtn {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: fit-content !important;
+  flex: 0 0 auto !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  white-space: nowrap;
+}
 
 .stats-grid {
   display: grid;
@@ -676,7 +696,7 @@ body {
 }
 
 @media (max-width: 500px) {
-  .app { padding: 10px 8px calc(20px + env(safe-area-inset-bottom)); gap: 9px; }
+  .app { padding: max(12px, env(safe-area-inset-top)) 8px calc(20px + env(safe-area-inset-bottom)); gap: 9px; }
   .topbar { padding: 6px 0 2px; }
   .brand__emoji { font-size: 25px; }
   .status-row .icon-btn { width: 36px; height: 36px; font-size: 16px; }
